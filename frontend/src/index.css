@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background:#060A12; color:#E2E8F0; font-family:'DM Sans',sans-serif; }
+
+input:-webkit-autofill,input:-webkit-autofill:focus {
+  -webkit-text-fill-color:#E2E8F0;
+  -webkit-box-shadow:0 0 0 1000px #101828 inset;
+}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0C1120}
+::-webkit-scrollbar-thumb{background:#1A2640;border-radius:3px}
+
+@layer components {
+  .nx-input {
+    @apply w-full bg-nx-card border border-nx-border rounded-xl px-4 py-3
+           text-nx-text placeholder-nx-muted font-body
+           focus:outline-none focus:border-nx-accent focus:ring-1 focus:ring-nx-accent/40
+           transition-all duration-200;
+  }
+  .nx-btn {
+    @apply w-full bg-nx-accent text-nx-bg font-display font-semibold px-6 py-3 rounded-xl
+           hover:brightness-110 hover:shadow-lg hover:shadow-nx-accent/20
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200;
+  }
+  .nx-card { @apply bg-nx-card border border-nx-border rounded-2xl p-6; }
+  .nx-label { @apply block text-nx-muted text-sm font-body mb-1.5; }
+  .nx-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-body font-medium;
+  }
+}
